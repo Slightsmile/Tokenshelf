@@ -596,7 +596,7 @@ const offerEntries: Offer[] = [
     access: "OpenAI-compatible API & web chat",
     tone: "orange",
     mark: "TH",
-    url: "https://tokenharbor.ai/pricing",
+    url: "https://tokenharbor.ai/login?invite=TH-32YJ-HC2K",
     verification: "confirmed",
     checkedAt,
     apiBase: "https://tokenharbor.ai/v1",
@@ -609,7 +609,7 @@ const offerEntries: Offer[] = [
     models: ["DeepSeek V4.1 Flash", "MiMo V2.6 Flash"],
     modelNote: "These are the free-tier models on the current pricing page. Additional promotional models may be added over time; copy the exact :free model ID from the live catalogue.",
     steps: [
-      { title: "Create a free account", description: "Choose Start free on the pricing page. No payment card is needed." },
+      { title: "Create a free account", description: "Open the invite link and create a free account. No payment card is needed.", link: { label: "Join Token Harbor", url: "https://tokenharbor.ai/login?invite=TH-32YJ-HC2K" } },
       { title: "Enable free models and copy your key", description: "Review and enable the free-model access in your dashboard, then copy the Universal Key when it is shown." },
       { title: "Use a free model route", description: "Set the base URL to https://tokenharbor.ai/v1 and choose an eligible model ID ending in :free.", link: { label: "Read the quick start", url: "https://tokenharbor.ai/docs/getting-started/quickstart" } },
     ],
@@ -1535,7 +1535,7 @@ export const featuredOffers = offers
   .filter((offer) => offer.featured !== undefined)
   .sort((a, b) => a.featured! - b.featured!);
 
-export const landingMoreOfferOrder = ["wajo", "deepgram", "mlai", "gemini", "clixad", "sleepyai", "qronos"];
+export const landingMoreOfferOrder = ["kiraai", "croli", "budsin", "gwarden", "hcnsec"];
 
 export const landingMoreOffers = landingMoreOfferOrder
   .map((id) => offers.find((offer) => offer.id === id))
