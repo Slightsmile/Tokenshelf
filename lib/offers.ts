@@ -1630,7 +1630,7 @@ const offerEntries: Offer[] = [
     sources: [{ label: "HowToFix.id signup", url: "https://howtofix.id/sign-up?aff=FtgP" }, { label: "HowToFix.id pricing", url: "https://howtofix.id/pricing" }],
   },];
 
-export const featuredOfferOrder = ["seekai", "freegg", "muse", "hcnsec", "qronos", "agentrouter", "wusrouter", "gwarden", "wajo", "tokenharbor"];
+export const featuredOfferOrder = ["muse", "seekai", "freegg", "hcnsec", "qronos", "agentrouter", "wusrouter", "gwarden", "wajo", "tokenharbor"];
 
 const featuredRanks = new Map(featuredOfferOrder.map((id, index) => [id, index + 1] as const));
 export const offers: Offer[] = offerEntries.map((offer) => ({ ...offer, featured: featuredRanks.get(offer.id) })).sort(compareOffers);
