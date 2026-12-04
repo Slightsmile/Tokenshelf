@@ -1,8 +1,9 @@
-export type ModelFamily = "chatgpt" | "claude" | "gemini" | "glm" | "grok" | "deepseek" | "qwen" | "minimax" | "nemotron" | "mistral";
+export type ModelFamily = "antigravity" | "chatgpt" | "claude" | "gemini" | "glm" | "grok" | "deepseek" | "qwen" | "minimax" | "nemotron" | "mistral";
 
-export const modelFamilyOrder: ModelFamily[] = ["chatgpt", "claude", "gemini", "glm", "grok", "deepseek", "qwen", "minimax", "nemotron", "mistral"];
+export const modelFamilyOrder: ModelFamily[] = ["antigravity", "chatgpt", "claude", "gemini", "glm", "grok", "deepseek", "qwen", "minimax", "nemotron", "mistral"];
 
 export const modelFamilyInfo: Record<ModelFamily, { name: string; logo: string; match: RegExp }> = {
+  antigravity: { name: "Antigravity", logo: "antigravity.svg", match: /antigravity|astra|fable/i },
   chatgpt: { name: "ChatGPT / OpenAI", logo: "chatgpt.svg", match: /chatgpt|openai|\bgpt(?:[-\s]|$)/i },
   claude: { name: "Claude", logo: "claude.svg", match: /claude|anthropic/i },
   gemini: { name: "Gemini", logo: "gemini.svg", match: /gemini/i },
