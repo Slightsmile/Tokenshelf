@@ -42,7 +42,7 @@ export default function SaveButton({ id, provider, showLabel = false, className 
     <button
       type="button"
       className={cn(
-        "grid h-10 w-10 place-items-center rounded-lg outline-none transition-[background-color,color] duration-200 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50",
+        "grid h-11 w-11 place-items-center rounded-lg outline-none transition-[background-color,color] duration-200 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 sm:h-10 sm:w-10",
         saved ? "bg-accent/70 text-primary hover:bg-accent" : "text-muted-foreground hover:bg-muted hover:text-foreground",
         className
       )}
