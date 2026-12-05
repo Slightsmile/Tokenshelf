@@ -1,7 +1,4 @@
-"use client";
-
 import Link from "next/link";
-import { useEffect, useRef, type PointerEvent } from "react";
 import type { Offer } from "../../lib/offers";
 import Icon from "./Icon";
 import { DailyLoginBadge, ProviderMark } from "./OfferCard";
@@ -10,45 +7,30 @@ import ModelLogos from "./ModelLogos";
 type ShelfOffer = Pick<Offer, "id" | "provider" | "amount" | "tone" | "mark" | "models" | "modelFamilies" | "availability" | "category" | "dailyLogin" | "refresh">;
 
 export default function HeroShelf({ offers }: { offers: ShelfOffer[] }) {
-  const stack = useRef<HTMLDivElement>(null);
-  const frame = useRef<number | null>(null);
-  const enabled = useRef(false);
-
-  function reset() {
-    if (frame.current !== null) window.cancelAnimationFrame(frame.current);
-    frame.current = null;
-    if (stack.current) stack.current.style.transform = "";
-  }
-
-  useEffect(() => {
-    const preference = window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
-    const update = () => {
-      enabled.current = preference.matches;
-      if (!preference.matches) reset();
-    };
-    update();
-    preference.addEventListener("change", update);
-    return () => { preference.removeEventListener("change", update); reset(); };
-  }, []);
-
-  function move(event: PointerEvent<HTMLDivElement>) {
-    if (!enabled.current || event.pointerType !== "mouse") return;
-    if (event.currentTarget.querySelector(":focus-visible")) { reset(); return; }
-    const bounds = event.currentTarget.getBoundingClientRect();
-    const x = Math.max(-1, Math.min(1, (event.clientX - bounds.left) / bounds.width * 2 - 1));
-    const y = Math.max(-1, Math.min(1, (event.clientY - bounds.top) / bounds.height * 2 - 1));
-    if (frame.current !== null) window.cancelAnimationFrame(frame.current);
-    frame.current = window.requestAnimationFrame(() => {
-      if (stack.current) stack.current.style.transform = `translate3d(${x * 4}px, ${y * 4}px, 0) rotateX(${-y * 2.5}deg) rotateY(${x * 3}deg)`;
-      frame.current = null;
-    });
-  }
-
   return (
-    <div className="hero-visual" aria-label="A few offers on the shelf" onPointerMove={move} onPointerLeave={reset} onFocusCapture={reset}>
-      <div className="offer-stack" ref={stack}>
-        {offers.map((offer, index) => <Link className={`offer-pass pass-${index + 1}`} href={`/offers/${offer.id}`} prefetch={false} key={offer.id}><ProviderMark offer={offer} /><div className="pass-copy"><span>{offer.provider}</span><strong>{offer.amount}</strong><div className="pass-meta"><ModelLogos offer={offer} /><DailyLoginBadge offer={offer} /></div></div><span className="pass-arrow"><Icon name="arrow" /></span></Link>)}
-      </div>
+    <div className="flex min-w-0 flex-1 flex-col gap-2.5 px-4 pb-4">
+      {offers.map((offer) => (
+        <Link
+          className="group flex min-h-[76px] items-center gap-3 rounded-xl bg-card p-3.5 text-foreground shadow-sm outline-none transition-[background-color,box-shadow] duration-200 ease-out focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-hero motion-safe:hover:-translate-y-0.5 hover:shadow-lift"
+          href={`/offers/${offer.id}`}
+          prefetch={false}
+          key={offer.id}
+        >
+          <ProviderMark offer={offer} />
+          <span className="min-w-0 flex-1">
+            <span className="block truncate text-xs text-muted-foreground">{offer.provider}</span>
+            <strong className="mt-0.5 block truncate text-[15px] font-semibold tracking-tight">{offer.amount}</strong>
+            <span className="mt-1.5 flex flex-wrap items-center gap-1.5">
+              <ModelLogos offer={offer} />
+              <DailyLoginBadge offer={offer} />
+            </span>
+          </span>
+          <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-accent text-accent-foreground transition-transform duration-200 ease-out motion-safe:group-hover:translate-x-0.5">
+            <Icon name="arrow" className="h-3.5 w-3.5" />
+          </span>
+        </Link>
+      ))}
+      <span aria-hidden="true" className="mx-1 mt-auto h-2 rounded-[3px] bg-[hsl(233_45%_27%)] dark:bg-[hsl(231_30%_21%)]" />
     </div>
   );
 }

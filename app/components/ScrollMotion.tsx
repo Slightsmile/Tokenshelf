@@ -9,7 +9,7 @@ export default function ScrollMotion() {
     if (!("IntersectionObserver" in window)) return;
     const root = document.querySelector(".page-transition");
     if (!root) return;
-    const selector = "[data-reveal], .offer-row, .category-page-row, .detail-content > section, .offer-summary, .submission-tips";
+    const selector = "[data-reveal]";
     const elements = new Set<HTMLElement>();
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
     const seen = new Set<HTMLElement>();

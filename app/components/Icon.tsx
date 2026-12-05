@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-export type IconName = "arrow" | "external" | "bookmark" | "search" | "check" | "check-circle" | "clock" | "plus" | "close" | "copy" | "code" | "chat" | "sparkles" | "layers" | "chevron" | "link" | "grid" | "list";
+export type IconName = "arrow" | "external" | "bookmark" | "search" | "check" | "check-circle" | "clock" | "plus" | "close" | "copy" | "code" | "chat" | "sparkles" | "layers" | "chevron" | "link" | "grid" | "list" | "sun" | "moon" | "menu";
 
 export default function Icon({ name, className = "", filled = false }: { name: IconName; className?: string; filled?: boolean }) {
   const paths: Record<IconName, ReactNode> = {
@@ -22,6 +22,9 @@ export default function Icon({ name, className = "", filled = false }: { name: I
     layers: <><path d="m12 3 10 5-10 5L2 8Z" /><path d="m2 12 10 5 10-5M2 16l10 5 10-5" /></>,
     chevron: <path d="m9 5 7 7-7 7" />,
     link: <><path d="m10 13 4-4M8.5 15.5l-1 1a3.5 3.5 0 0 1-5-5l4-4a3.5 3.5 0 0 1 5 0m1 1 1-1a3.5 3.5 0 0 1 5 5l-4 4a3.5 3.5 0 0 1-5 0" /></>,
+    sun: <><circle cx="12" cy="12" r="4" /><path d="M12 2.5v2M12 19.5v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2.5 12h2M19.5 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></>,
+    moon: <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z" />,
+    menu: <path d="M4 7h16M4 12h16M4 17h16" />,
   };
 
   return <svg className={`icon icon-${name} ${className}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[name]}</svg>;

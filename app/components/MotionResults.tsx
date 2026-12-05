@@ -38,5 +38,5 @@ export default function MotionResults({ children, revision, view }: { children: 
     return () => animations.current.forEach((animation) => animation.cancel());
   }, [revision, view]);
 
-  return <div className="directory-results" ref={root}>{children}</div>;
+  return <div ref={root}>{children}</div>;
 }
