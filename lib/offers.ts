@@ -835,11 +835,11 @@ const offerEntries: Offer[] = [
     url: "https://muse.ai/join",
     verification: "partial",
     checkedAt,
-    code: "JDRVEQ",
+    code: "LH4AOE",
     deadline: "Within 48 hours of joining",
     notice: {
       title: "Redeem within 48 hours",
-      description: "The submitted invite guide says to enter JDRVEQ within 48 hours of creating your Muse account. After successful redemption, you and the inviter each receive 1 billion Muse tokens.",
+      description: "The submitted invite guide says to enter LH4AOE within 48 hours of creating your Muse account. After successful redemption, you and the inviter each receive 1 billion Muse tokens.",
     },
     benefits: [
       "The shared invitation offers 1 billion Muse tokens to both the new user and the inviter after successful redemption.",
@@ -869,11 +869,11 @@ const offerEntries: Offer[] = [
         link: { label: "Join Muse", url: "https://muse.ai/join" },
       },
       {
-        title: "Redeem JDRVEQ",
+        title: "Redeem LH4AOE",
         items: [
           "Once your account is created, open Settings.",
           "Go to General and find Redeem Code.",
-          "Enter JDRVEQ within 48 hours of joining.",
+          "Enter LH4AOE within 48 hours of joining.",
           "After successful redemption, you and the inviter each receive 1 billion Muse tokens.",
         ],
       },
@@ -1628,6 +1628,34 @@ const offerEntries: Offer[] = [
     ],
     sourceNote: "The signup link, $50–$70 Standard credit, Standard-group model list, API/CLI access, shared $300 daily pool, and midnight WIB reset were supplied by the community. Confirm the live balances and current terms in the HowToFix.id dashboard and pricing page.",
     sources: [{ label: "HowToFix.id signup", url: "https://howtofix.id/sign-up?aff=FtgP" }, { label: "HowToFix.id pricing", url: "https://howtofix.id/pricing" }],
+  },  {
+    id: "cartesia",
+    provider: "Cartesia",
+    title: "20K monthly voice credits + $1 agent balance",
+    description: "Cartesia's free plan includes 20,000 monthly credits for voice features and $1 of prepaid managed-agent usage.",
+    category: "Multimodal",
+    amount: "20,000 credits / month",
+    rewardLabel: "+ $1 prepaid agents",
+    requirement: "Free Cartesia account",
+    refresh: "Monthly free-plan allowance",
+    access: "Text-to-speech, speech-to-text, voice changer, and voice agents",
+    tone: "blue",
+    mark: "CA",
+    url: "https://www.cartesia.ai",
+    verification: "confirmed",
+    checkedAt: "2026-12-05",
+    benefits: [
+      "The Free plan includes 20,000 credits per month.",
+      "Text-to-speech costs 1 credit per character.",
+      "Speech-to-text costs 3 credits per second, and Voice Changer costs 15 credits per second.",
+      "The plan includes $1 of prepaid managed-agent usage; Managed Agents calling costs $0.03 per minute and telephony costs $0.014 per minute.",
+    ],
+    models: ["Text-to-Speech", "Speech-to-Text", "Voice Changer", "Voice Agents"],
+    modelNote: "Cartesia's free-plan details supplied here describe product capabilities and usage rates rather than named model IDs. Check the current dashboard for available voices and models.",
+    steps: [{ title: "Open Cartesia", description: "Create a free Cartesia account and open the dashboard.", link: { label: "Visit Cartesia", url: "https://www.cartesia.ai" } }, { title: "Check your monthly balance", description: "Confirm the 20,000 monthly credits and $1 prepaid agent balance in your account." }, { title: "Choose a voice workflow", description: "Use the credits for text-to-speech, speech-to-text, or Voice Changer, and review the per-character or per-second cost before use." }],
+    conditions: ["The Free plan allowance is monthly and may be subject to current account eligibility or product terms.", "The 20,000-credit balance is shared across voice features; usage is deducted at the published per-character or per-second rates.", "Managed Agents calling and telephony consume the separate prepaid agent balance and are not represented as general voice credits."],
+    sourceNote: "The Free plan limits, credit rates, prepaid agent balance, and telephony rates were supplied from Cartesia's public pricing information. Confirm current limits and available features in the Cartesia dashboard.",
+    sources: [{ label: "Cartesia", url: "https://www.cartesia.ai" }],
   },];
 
 export const featuredOfferOrder = ["muse", "seekai", "freegg", "hcnsec", "qronos", "agentrouter", "wusrouter", "gwarden", "wajo", "tokenharbor"];
