@@ -86,8 +86,13 @@ export default function OfferPage({ params }: { params: { id: string } }) {
         <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-16">
           <aside className="min-w-0 lg:order-2 lg:sticky lg:top-[96px]" aria-label="Offer facts" data-reveal="">
             <div className="rounded-2xl border border-border bg-card p-5 shadow-card sm:p-6">
-              {offer.code && <CopyField label={offer.codeLabel ?? "Redeem code"} value={offer.code} />}
-              <dl className={offer.code ? "mt-4 border-t border-border pt-1" : ""}>
+              {(offer.code || offer.codes?.length) && (
+                <div className="space-y-3">
+                  {offer.code && <CopyField label={offer.codeLabel ?? "Redeem code"} value={offer.code} />}
+                  {offer.codes?.map((extra) => <CopyField key={extra.value} label={extra.label} value={extra.value} />)}
+                </div>
+              )}
+              <dl className={offer.code || offer.codes?.length ? "mt-4 border-t border-border pt-1" : ""}>
                 {([
                   ["To get started", offer.requirement],
                   ["Refresh", offer.refresh],

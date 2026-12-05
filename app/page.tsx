@@ -12,6 +12,16 @@ import { absoluteUrl } from "../lib/site";
 
 const heroOffers = featuredOffers.slice(0, 3);
 
+function InfectechMark({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 100 100" fill="currentColor" aria-hidden="true" className={className}>
+      <polygon points="30,6 44,12 44,90 30,84" />
+      <polygon points="54,14 72,20 72,38 54,32" />
+      <polygon points="54,44 72,50 72,92 54,86" />
+    </svg>
+  );
+}
+
 function SectionHeading({ title, intro, link, id, className }: { title: React.ReactNode; intro?: string; link?: React.ReactNode; id?: string; className?: string }) {
   return (
     <div className={className ?? "mb-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 md:mb-7"} data-reveal="">
@@ -170,17 +180,37 @@ export default function Home() {
       </section>
 
       {/* Submit banner: the indigo bookend. */}
-      <section className="shell mb-16 mt-14 md:mb-24 md:mt-20" data-reveal="">
-        <div className="flex flex-wrap items-center gap-6 rounded-2xl bg-hero p-7 text-hero-foreground sm:p-10 md:flex-nowrap">
-          <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-white/10">
-            <Icon name="plus" className="h-5 w-5" />
-          </span>
-          <div className="min-w-0 flex-1">
-            <h2 className="font-display text-xl font-semibold tracking-tight text-hero-foreground">Found something good?</h2>
-            <p className="mt-1 text-[13px] text-hero-muted">Share an offer. Give someone else a head start.</p>
+      <section className="shell mb-3 mt-14 md:mb-4 md:mt-20" data-reveal="">
+        <div className="flex flex-col gap-5 rounded-2xl bg-hero p-7 text-hero-foreground sm:flex-row sm:items-center sm:gap-6 sm:p-10">
+          <div className="flex items-center gap-4 sm:min-w-0 sm:flex-1">
+            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-white/10">
+              <Icon name="plus" className="h-5 w-5" />
+            </span>
+            <div className="min-w-0">
+              <h2 className="font-display text-xl font-semibold tracking-tight text-hero-foreground">Found something good?</h2>
+              <p className="mt-1 text-[13px] text-hero-muted">Share an offer. Give someone else a head start.</p>
+            </div>
           </div>
-          <Button asChild size="sm" className="border-white bg-white text-[hsl(232_45%_15%)] hover:bg-white/90 hover:border-white">
+          <Button asChild size="sm" className="w-full border-white bg-white text-[hsl(232_45%_15%)] hover:bg-white/90 hover:border-white sm:w-auto">
             <Link href="/submit">Share an offer<Icon name="arrow" className="h-4 w-4" /></Link>
+          </Button>
+        </div>
+      </section>
+
+      {/* Infectech: studio CTA for production engineering work. */}
+      <section className="shell mb-16 md:mb-24" aria-labelledby="infectech-title" data-reveal="">
+        <div className="flex flex-col gap-5 rounded-2xl border border-border bg-card p-7 shadow-card sm:flex-row sm:items-center sm:gap-6 sm:p-10">
+          <div className="flex items-center gap-4 sm:min-w-0 sm:flex-1">
+            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-accent text-accent-foreground">
+              <InfectechMark className="h-6 w-6" />
+            </span>
+            <div className="min-w-0">
+              <h2 id="infectech-title" className="font-display text-xl font-semibold tracking-tight">Ready to go from prototype to production?</h2>
+              <p className="mt-1 text-[13px] leading-relaxed text-muted-foreground">Infectech builds modern AI systems, SaaS platforms, and custom software solutions.</p>
+            </div>
+          </div>
+          <Button asChild size="sm" variant="secondary" className="w-full sm:w-auto">
+            <a href="https://infec.tech" target="_blank" rel="noopener noreferrer">infec.tech<Icon name="external" className="h-4 w-4" /></a>
           </Button>
         </div>
       </section>

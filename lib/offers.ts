@@ -72,6 +72,7 @@ export type Offer = {
   availability?: "offline";
   code?: string;
   codeLabel?: string;
+  codes?: { label: string; value: string }[];
   deadline?: string;
   notice?: { title: string; description: string };
   featured?: number;
@@ -836,10 +837,12 @@ const offerEntries: Offer[] = [
     verification: "partial",
     checkedAt,
     code: "LH4AOE",
+    codeLabel: "Redeem code",
+    codes: [{ label: "Alternate redeem code", value: "XIINCE" }],
     deadline: "Within 48 hours of joining",
     notice: {
       title: "Redeem within 48 hours",
-      description: "The submitted invite guide says to enter LH4AOE within 48 hours of creating your Muse account. After successful redemption, you and the inviter each receive 1 billion Muse tokens.",
+      description: "The submitted invite guide says to enter either LH4AOE or XIINCE within 48 hours of creating your Muse account. After successful redemption, you and the inviter each receive 1 billion Muse tokens.",
     },
     benefits: [
       "The shared invitation offers 1 billion Muse tokens to both the new user and the inviter after successful redemption.",
@@ -869,11 +872,11 @@ const offerEntries: Offer[] = [
         link: { label: "Join Muse", url: "https://muse.ai/join" },
       },
       {
-        title: "Redeem LH4AOE",
+        title: "Redeem LH4AOE or XIINCE",
         items: [
           "Once your account is created, open Settings.",
           "Go to General and find Redeem Code.",
-          "Enter LH4AOE within 48 hours of joining.",
+          "Enter either LH4AOE or XIINCE within 48 hours of joining.",
           "After successful redemption, you and the inviter each receive 1 billion Muse tokens.",
         ],
       },

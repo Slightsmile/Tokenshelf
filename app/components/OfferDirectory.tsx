@@ -52,7 +52,7 @@ export default function OfferDirectory({ offers, initialQuery = "", initialCateg
 
   const filteredOffers = useMemo(() => {
     const normalized = query.toLowerCase().trim();
-    return offers.filter((offer) => (!category || offer.category === category) && (!model || getModelFamilies(offer).includes(model)) && `${offer.provider} ${offer.title} ${offer.description} ${offer.amount} ${offer.category} ${offer.models.join(" ")} ${getModelFamilies(offer).map((family) => modelFamilyInfo[family].name).join(" ")} ${offer.code ?? ""}`.toLowerCase().includes(normalized)).sort((a, b) => {
+    return offers.filter((offer) => (!category || offer.category === category) && (!model || getModelFamilies(offer).includes(model)) && `${offer.provider} ${offer.title} ${offer.description} ${offer.amount} ${offer.category} ${offer.models.join(" ")} ${getModelFamilies(offer).map((family) => modelFamilyInfo[family].name).join(" ")} ${offer.code ?? ""} ${offer.codes?.map((extra) => extra.value).join(" ") ?? ""}`.toLowerCase().includes(normalized)).sort((a, b) => {
       if (sort === "updated") return b.checkedAt.localeCompare(a.checkedAt) || compareOffers(a, b);
       if (sort === "name-asc") return a.provider.localeCompare(b.provider) || a.id.localeCompare(b.id);
       if (sort === "name-desc") return b.provider.localeCompare(a.provider) || a.id.localeCompare(b.id);
@@ -65,7 +65,7 @@ export default function OfferDirectory({ offers, initialQuery = "", initialCateg
   const hasFilters = Boolean(query.trim() || category || model);
 
   return (
-    <section className="directory grid gap-8 lg:grid-cols-[264px_minmax(0,1fr)] lg:gap-12" aria-label="AI offer directory" data-view={view ?? "auto"}>
+    <section className="directory grid grid-cols-1 gap-8 lg:grid-cols-[264px_minmax(0,1fr)] lg:gap-12" aria-label="AI offer directory" data-view={view ?? "auto"}>
       <aside className="flex flex-col gap-7 self-start lg:sticky lg:top-[96px]" aria-label="Search and filters">
         <label className="flex min-h-[52px] items-center gap-2.5 rounded-xl border border-border bg-card px-4 text-muted-foreground outline-none transition-[border-color,box-shadow] duration-200 focus-within:border-primary focus-within:ring-2 focus-within:ring-ring/25">
           <Icon name="search" className="h-[18px] w-[18px]" />
@@ -93,7 +93,7 @@ export default function OfferDirectory({ offers, initialQuery = "", initialCateg
 
         <div className="flex flex-col gap-2.5">
           <FilterGroupLabel>Model family</FilterGroupLabel>
-          <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1.5 lg:mx-0 lg:flex-wrap lg:overflow-visible lg:px-0 lg:pb-0" role="group" aria-label="Filter by AI model family">
+          <div className="no-scrollbar -mx-1 flex gap-2 overflow-x-auto px-1 pb-1.5 lg:mx-0 lg:flex-wrap lg:overflow-visible lg:px-0 lg:pb-0" role="group" aria-label="Filter by AI model family">
             <button type="button" aria-pressed={model === ""} onClick={() => setModel("")} className={cn(chipBase, "shrink-0 border-border bg-card text-muted-foreground hover:bg-muted hover:text-foreground")}>All models</button>
             {modelFamilyOrder.map((family) => {
               const info = modelFamilyInfo[family];
@@ -140,7 +140,7 @@ export default function OfferDirectory({ offers, initialQuery = "", initialCateg
           {filteredOffers.length > 0 ? (
             <>
               {view !== "list" && (
-                <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 3xl:grid-cols-5">
+                <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                   {filteredOffers.map((offer) => <OfferCard offer={offer} key={offer.id} />)}
                 </div>
               )}

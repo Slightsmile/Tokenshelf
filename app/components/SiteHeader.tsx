@@ -55,7 +55,7 @@ export default function SiteHeader() {
 
   return (
     <header className="safe-px sticky top-0 z-40 border-b border-border bg-card/85 backdrop-blur-md">
-      <div className="shell grid h-[72px] grid-cols-[1fr_auto_1fr] items-center gap-6">
+      <div className="shell grid h-[72px] grid-cols-[1fr_auto] items-center gap-4 md:grid-cols-[1fr_auto_1fr] md:gap-6">
         <Wordmark className="justify-self-start" />
         <nav aria-label="Main navigation" className="hidden items-center justify-center gap-7 md:flex">
           {navLinks.map((link) => <NavLink key={link.href} {...link} />)}

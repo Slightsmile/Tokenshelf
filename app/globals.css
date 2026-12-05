@@ -97,7 +97,7 @@
 
 @layer components {
   .shell {
-    width: calc(100% - clamp(36px, 5vw, 96px));
+    width: calc(100% - clamp(40px, 8vw, 200px));
     margin-inline: auto;
   }
   .icon {
@@ -113,4 +113,6 @@
   }
   .skip-link:focus { transform: translateY(0); }
   .safe-px { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
+  .no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
 }
