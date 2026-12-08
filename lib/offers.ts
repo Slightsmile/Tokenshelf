@@ -269,6 +269,7 @@ const offerEntries: Offer[] = [
   {
     id: "freegg",
     provider: "FreeGG",
+    apiBase: "https://freegg.app/v1",
     title: "GPT-6.1 Sol credits + daily login",
     description: "$100 in sign-up credit and $20 daily for the gateway's only listed model, gpt-6.1-sol.",
     category: "Text & chat",
@@ -310,6 +311,7 @@ const offerEntries: Offer[] = [
   {
     id: "hcnsec",
     provider: "HCNSEC API",
+    apiBase: "https://api.hcnsec.cn/v1",
     title: "Free Chinese model APIs",
     description: "A ¥29,200 sign-up bonus for Chinese model APIs, with daily sign-in rewards for WeChat users.",
     category: "Text & chat",
@@ -510,6 +512,7 @@ const offerEntries: Offer[] = [
   {
     id: "synterolink",
     provider: "Synterolink",
+    apiBase: "https://api.synterolink.com/v1",
     title: "Email codes for API credit",
     description: "Access GPT and Claude models with redeemable dollar-credit codes sent to your email.",
     category: "Developer APIs",
@@ -550,6 +553,7 @@ const offerEntries: Offer[] = [
   {
     id: "qronos",
     provider: "Qronos AI",
+    apiBase: "https://api.qronos.me/v1",
     title: "Starter tokens + daily rewards",
     description: "10 million starter tokens and a random Daily Compute Claim of up to $2.00, once per UTC day.",
     category: "Developer APIs",
@@ -637,6 +641,7 @@ const offerEntries: Offer[] = [
   {
     id: "xingchi",
     provider: "Xingchi API",
+    apiBase: "https://api.xingchiapi.com/v1",
     title: "$1,000 credit through Telegram redemption",
     description: "Redeem a personal Telegram bot code for $1,000 in credit, with a previously reported $300 daily sign-in reward. Only gpt-6.1-sol is currently available.",
     category: "Developer APIs",
@@ -740,6 +745,7 @@ const offerEntries: Offer[] = [
   {
     id: "100millionseek",
     provider: "100 Million Seek",
+    apiBase: "https://100milionseek.top/v1",
     title: "100M DeepSeek V4.1 Flash tokens daily",
     description: "A community-submitted, seat-limited API offer for 100 million DeepSeek V4.1 Flash tokens each day, with a 198K context window.",
     category: "Developer APIs",
@@ -782,6 +788,7 @@ const offerEntries: Offer[] = [
   {
     id: "seekai",
     provider: "SeekAI",
+    apiBase: "https://seekai.cc/v1",
     title: "Starter credit + daily check-in",
     description: "$200 in sign-up credit and $20 daily from Profile, for claude-sonnet and MiniMax-M3.",
     category: "Developer APIs",
@@ -926,6 +933,7 @@ const offerEntries: Offer[] = [
   {
     id: "gwarden",
     provider: "Gwarden AI",
+    apiBase: "https://gwarden.su/v1",
     title: "Daily free API limit",
     description: "A community-reported $6 daily free limit for an AI gateway with web and Telegram access.",
     category: "Developer APIs",
@@ -939,7 +947,6 @@ const offerEntries: Offer[] = [
     url: "https://gwarden.su/cabinet?ref=ZSPLFME01U",
     verification: "partial",
     checkedAt,
-    apiBase: "https://gwarden.su/v1",
     modelsUrl: "https://gwarden.su/",
     benefits: [
       "The submitted offer lists a $6 daily free API limit.",
@@ -1537,6 +1544,7 @@ const offerEntries: Offer[] = [
   },  {
     id: "bansosgratis",
     provider: "BansosGratis",
+    apiBase: "https://bansos.gratis/v1",
     title: "500M free tokens every week",
     description: "A Telegram-based AI gateway offering a reported 500 million free tokens per week, with an API key and base URL delivered after joining its community.",
     category: "Developer APIs",
@@ -1559,8 +1567,33 @@ const offerEntries: Offer[] = [
     sourceNote: "The weekly token amount, model IDs, Telegram flow, and API access details were supplied by the community. Confirm the active terms and credentials in the Telegram bot.",
     sources: [{ label: "BansosGratis Telegram bot", url: "https://t.me/bansosgratis_bot?start=ref_2112685625" }],
   },  {
+    id: "apiworld",
+    provider: "APIWorld",
+    title: "11M free tokens for GPT 6.1 Sol",
+    description: "APIWorld reports 11 million free tokens for GPT 6.1 Sol through its Telegram bot and API gateway.",
+    category: "Developer APIs",
+    amount: "11M tokens",
+    rewardLabel: "API key + base URL",
+    requirement: "Activate the Telegram bot and join two groups",
+    refresh: "One-time token grant, reported",
+    access: "OpenAI-compatible API gateway",
+    tone: "violet",
+    mark: "AW",
+    url: "https://t.me/apiworldbot?start=ref2112685625",
+    verification: "community",
+    checkedAt: "2026-12-08",
+    models: ["GPT 6.1 Sol"],
+    modelFamilies: ["chatgpt"],
+    modelNote: "The GPT 6.1 Sol model name and 11M-token allowance were supplied in the promotion. Confirm the exact model ID, token expiry, rate limits, and current availability after activation.",
+    steps: [{ title: "Open the Telegram bot", description: "Start the APIWorld bot using the referral link.", link: { label: "Open APIWorld bot", url: "https://t.me/apiworldbot?start=ref2112685625" } }, { title: "Join the required groups", description: "Follow the bot instructions and join both required Telegram groups." }, { title: "Complete the mini-app CAPTCHA", description: "Open the bot's mini-app, complete the CAPTCHA, and retrieve the API key and base URL." }, { title: "Connect your client", description: "Use the supplied API key with the base URL https://api.xpiki.com/v1 and select GPT 6.1 Sol." }],
+    benefits: ["The supplied promotion reports 11 million free tokens for GPT 6.1 Sol.", "The Telegram bot reportedly provides the API key and base URL after group membership and mini-app CAPTCHA completion.", "The supplied base URL is https://api.xpiki.com/v1."],
+    conditions: ["The token amount, API access, model route, and bot requirements are community-reported and were not independently verified.", "Two Telegram group memberships and a mini-app CAPTCHA are required according to the supplied instructions.", "Check token expiry, rate limits, acceptable-use rules, and the exact model identifier before connecting a client."],
+    sourceNote: "The APIWorld Telegram link, 11M-token claim, GPT 6.1 Sol access, CAPTCHA flow, API key delivery, and base URL were supplied by the community. Confirm the active terms and credentials in the bot.",
+    sources: [{ label: "APIWorld Telegram bot", url: "https://t.me/apiworldbot?start=ref2112685625" }, { label: "APIWorld base URL", url: "https://api.xpiki.com/v1" }],
+  },  {
     id: "freeapi",
     provider: "FreeAPI",
+    apiBase: "https://freeapi.site/v1",
     title: "$1,000 signup credit + daily check-in rewards",
     description: "FreeAPI reports $1,000 in credit immediately after joining, with additional daily check-in rewards that may add another $900–$1,000 of credit.",
     category: "Developer APIs",
@@ -1597,6 +1630,7 @@ const offerEntries: Offer[] = [
   },  {
     id: "howtofix",
     provider: "HowToFix.id",
+    apiBase: "https://api.howtofix.id/v1",
     title: "$50–$70 credit + shared $300 daily free pool",
     description: "HowToFix.id reports $50–$70 in Standard credit for its Standard models, plus a shared free-user pool of $300 per day that resets at midnight WIB.",
     category: "Developer APIs",
@@ -1662,6 +1696,7 @@ const offerEntries: Offer[] = [
    },  {
      id: "omniai",
      provider: "OmniAI",
+    apiBase: "https://sub.omniai.cc/v1/",
      title: "$1,000+ credit for GPT 6.1 SOL and GPT 6 ASTRA",
      description: "OmniAI reports starter and API-usage rewards for its GPT 6.1 SOL and GPT 6 ASTRA routes.",
      category: "Developer APIs",
