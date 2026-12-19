@@ -1850,7 +1850,36 @@ const offerEntries: Offer[] = [
      steps: [{ title: "Join through the referral link", description: "Create a MiaRouter account through the affiliate link so the promotion can be applied.", link: { label: "Join MiaRouter", url: "https://miarouter.online/sign-up?aff=TuXu" } }, { title: "Check your starting balance", description: "Confirm the reported $100 credit and look for the additional joining bonus in the dashboard." }, { title: "Claim the daily bonus", description: "Return to the account each day and collect the available check-in bonus before using the GPT 6.3 ASTRA route." }],
      conditions: ["The $100 credit, daily check-in bonus, extra joining bonus, and model access are community-reported and were not independently verified.", "The amount and eligibility rules for the daily check-in and extra joining bonuses were not provided; confirm them in the account.", "Check credit expiry, API base URL, authentication, rate limits, model pricing, and acceptable-use terms before connecting a client."],
      sourceNote: "The MiaRouter referral link, $100 credit, GPT 6.3 ASTRA access, daily check-in bonus, and extra joining bonus were supplied by the community. Confirm current balances and terms in the MiaRouter account.",
-     sources: [{ label: "MiaRouter sign-up offer", url: "https://miarouter.online/sign-up?aff=TuXu" }],   },];
+     sources: [{ label: "MiaRouter sign-up offer", url: "https://miarouter.online/sign-up?aff=TuXu" }],
+   },  {
+     id: "oxrouter",
+     provider: "OxRouter",
+     title: "5M daily free tokens + 1M joining bonus",
+     description: "OxRouter reports 5 million free tokens on verification, a 1 million-token joining bonus, and daily refill and check-in rewards for DeepSeek, GLM, and Auto-Free routes.",
+     category: "Developer APIs",
+     amount: "5M tokens daily",
+     rewardLabel: "+ 1M joining bonus",
+     requirement: "New account + verification through the referral link",
+     refresh: "5M daily refill + 5M daily check-in",
+     dailyLogin: true,
+     access: "OpenAI-compatible API gateway",
+     tone: "green",
+     mark: "OX",
+     url: "https://oxrouter.link/register?ref=LEDPZKLJPL",
+     apiBase: "https://api.oxrouter.link/v1",
+     verification: "community",
+     checkedAt: "2026-12-19",
+     code: "LEDPZKLJPL",
+     codeLabel: "Referral code",
+     benefits: ["The supplied promotion reports 5 million free tokens after verification with no expiry.", "A further 1 million-token joining bonus is reported.", "The Free plan reports a 5 million-token daily refill plus a separate 5 million-token daily check-in claim.", "The reported monthly total is approximately 305 million tokens in month one and 300 million per month after that.", "The API limits are reported as 60 RPM, unlimited TPM, 10 concurrent requests, and unlimited API keys.", "Web search is reported as a separate quota of 1,000 searches per month through /v1/search."],
+     models: ["deepseek-4.1-flash", "glm-5.3", "auto-free"],
+     modelFamilies: ["deepseek", "glm"],
+     modelNote: "The supplied model IDs are deepseek-4.1-flash, glm-5.3, and auto-free. Confirm current route names, pricing, and availability in the OxRouter model list.",
+     steps: [{ title: "Register through the referral link", description: "Create an OxRouter account through the referral URL and complete the required verification.", link: { label: "Join OxRouter", url: "https://oxrouter.link/register?ref=LEDPZKLJPL" } }, { title: "Check the free balances", description: "Confirm the 5 million-token verification grant, the 1 million-token joining bonus, and the daily refill and check-in rewards." }, { title: "Connect your API client", description: "Use the OpenAI-compatible API base URL https://api.oxrouter.link/v1 and monitor the reported RPM, concurrency, and search quotas." }],
+     conditions: ["The token grants, refill schedule, model access, limits, and search quota are community-reported and were not independently verified.", "The 5 million-token verification balance is reported as having no expiry; confirm whether the refill and check-in balances have separate expiry or reset rules.", "The reported monthly totals assume all daily refill and check-in claims are collected.", "Check authentication, exact model IDs, token accounting, rate limits, concurrent-request behavior, search endpoint details, and acceptable-use terms in the OxRouter dashboard."],
+     sourceNote: "The OxRouter referral link, token grants, model IDs, API base URL, limits, and search quota were supplied by the community. Confirm current balances and terms in the OxRouter account.",
+     sources: [{ label: "OxRouter registration offer", url: "https://oxrouter.link/register?ref=LEDPZKLJPL" }, { label: "OxRouter API base URL", url: "https://api.oxrouter.link/v1" }],
+   },];
 
 export const featuredOfferOrder = ["muse", "seekai", "freegg", "hcnsec", "qronos", "agentrouter", "wusrouter", "gwarden", "wajo", "tokenharbor"];
 
