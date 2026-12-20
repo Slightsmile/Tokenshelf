@@ -1881,7 +1881,7 @@ const offerEntries: Offer[] = [
      sources: [{ label: "OxRouter registration offer", url: "https://oxrouter.link/register?ref=LEDPZKLJPL" }, { label: "OxRouter API base URL", url: "https://api.oxrouter.link/v1" }],
    },];
 
-export const featuredOfferOrder = ["muse", "seekai", "freegg", "hcnsec", "qronos", "agentrouter", "wusrouter", "gwarden", "wajo", "tokenharbor"];
+export const featuredOfferOrder = ["muse", "freegg", "qronos", "agentrouter", "wusrouter", "gwarden", "wajo", "tokenharbor"];
 
 const featuredRanks = new Map(featuredOfferOrder.map((id, index) => [id, index + 1] as const));
 export const offers: Offer[] = offerEntries.map((offer) => ({ ...offer, featured: featuredRanks.get(offer.id) })).sort(compareOffers);
