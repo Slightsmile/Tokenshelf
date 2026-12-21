@@ -1883,7 +1883,32 @@ const offerEntries: Offer[] = [
      conditions: ["The token grants, refill schedule, model access, limits, and search quota are community-reported and were not independently verified.", "The 5 million-token verification balance is reported as having no expiry; confirm whether the refill and check-in balances have separate expiry or reset rules.", "The reported monthly totals assume all daily refill and check-in claims are collected.", "Check authentication, exact model IDs, token accounting, rate limits, concurrent-request behavior, search endpoint details, and acceptable-use terms in the OxRouter dashboard."],
      sourceNote: "The OxRouter referral link, token grants, model IDs, API base URL, limits, and search quota were supplied by the community. Confirm current balances and terms in the OxRouter account.",
      sources: [{ label: "OxRouter registration offer", url: "https://oxrouter.link/register?ref=LEDPZKLJPL" }, { label: "OxRouter API base URL", url: "https://api.oxrouter.link/v1" }],
-   },];
+   },  {
+     id: "slexer",
+     provider: "Slexer",
+     title: "8M free tokens across seven models",
+     description: "Slexer reports 8 million free tokens for Claude, GPT, and DeepSeek model routes through its referral offer.",
+     category: "Developer APIs",
+     amount: "8M free tokens",
+     rewardLabel: "Seven model routes",
+     requirement: "New account through the referral link",
+     refresh: "One-time free-token grant, reported",
+     access: "Multi-model API gateway",
+     tone: "violet",
+     mark: "SL",
+     url: "https://slexer.in/r/SLX7100",
+     verification: "community",
+     checkedAt: "2026-12-21",
+     code: "SLX7100",
+     codeLabel: "Referral code",
+     benefits: ["The supplied promotion reports 8 million free tokens.", "The free-token balance is reported for seven model routes: Claude Opus 5, Claude Opus 5.5, GPT 6.1 Sol, GPT 6.2 Sol, DeepSeek V4.1 Flash 1017, DeepSeek V4.1 Flash 1214, and DeepSeek V4.1 Flash Abliterated."],
+     models: ["Claude Opus 5", "Claude Opus 5.5", "GPT 6.1 Sol", "GPT 6.2 Sol", "DeepSeek V4.1 Flash 1017", "DeepSeek V4.1 Flash 1214", "DeepSeek V4.1 Flash Abliterated"],
+     modelFamilies: ["claude", "chatgpt", "deepseek"],
+     modelNote: "The model names and free-token amount were supplied in the promotion. Confirm exact route IDs, model availability, pricing, and whether all seven routes draw from the same balance.",
+     steps: [{ title: "Open the referral offer", description: "Use the referral link to create a Slexer account and check whether the free-token grant is applied.", link: { label: "Join Slexer", url: "https://slexer.in/r/SLX7100" } }, { title: "Check the token balance", description: "Confirm the reported 8 million free tokens and any expiry or usage conditions shown in the dashboard." }, { title: "Choose a model", description: "Select one of the seven listed routes and review its current token cost and availability before sending requests." }],
+     conditions: ["The 8 million-token grant, model access, and referral terms are community-reported and were not independently verified.", "Token expiry, API access, rate limits, authentication, and the exact model IDs were not provided; confirm them in the Slexer account before connecting a client."],
+     sourceNote: "The Slexer referral link, 8 million free-token claim, and seven model names were supplied by the community. Confirm current balances, routes, and terms in the Slexer account.",
+     sources: [{ label: "Slexer referral offer", url: "https://slexer.in/r/SLX7100" }],   },];
 
 export const featuredOfferOrder = ["muse", "omniai", "qronos", "dl-new", "oxrouter", "miarouter", "freegg", "agentrouter", "wusrouter", "gwarden", "wajo", "tokenharbor"];
 
