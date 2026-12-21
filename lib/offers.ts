@@ -1894,7 +1894,7 @@ export const featuredOffers = offers
   .filter((offer) => offer.featured !== undefined)
   .sort((a, b) => a.featured! - b.featured!);
 
-export const landingMoreOfferOrder = ["croli", "gwarden", "dl-new", "oxrouter", "miarouter"];
+export const landingMoreOfferOrder = ["dl-new", "oxrouter", "miarouter", "croli", "gwarden"];
 
 export const landingMoreOffers = landingMoreOfferOrder
   .map((id) => offers.find((offer) => offer.id === id))
