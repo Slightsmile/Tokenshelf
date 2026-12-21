@@ -688,6 +688,7 @@ const offerEntries: Offer[] = [
   },
   {
     id: "budsin",
+    availability: "offline",
     provider: "BudsAI",
     title: "Sign-up credits + daily check-in",
     description: "$5–$20 in free sign-up credit, plus $1–$5 daily from the Profile check-in page.",
@@ -787,6 +788,7 @@ const offerEntries: Offer[] = [
   },
   {
     id: "seekai",
+    availability: "offline",
     provider: "SeekAI",
     apiBase: "https://seekai.cc/v1",
     title: "Starter credit + daily check-in",
@@ -1378,6 +1380,7 @@ const offerEntries: Offer[] = [
   },
   {
     id: "orbitrouter",
+    availability: "offline",
     provider: "OrbitRouter",
     title: "$15–$30 joining credit + daily check-in",
     description: "A multi-model router with $10 sign-up credit, $5 more through an invite link, and a $15 apology code announced after the operator admitted one listed model was not real. Serves 20 routes in OpenAI and Anthropic formats from $0.10 per 1M input tokens.",
@@ -1592,6 +1595,7 @@ const offerEntries: Offer[] = [
     sources: [{ label: "APIWorld Telegram bot", url: "https://t.me/apiworldbot?start=ref2112685625" }, { label: "APIWorld base URL", url: "https://api.xpiki.com/v1" }],
   },  {
     id: "freeapi",
+    availability: "offline",
     provider: "FreeAPI",
     apiBase: "https://freeapi.site/v1",
     title: "$1,000 signup credit + daily check-in rewards",
