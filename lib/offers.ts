@@ -1959,7 +1959,32 @@ const offerEntries: Offer[] = [
      steps: [{ title: "Open the free offer page", description: "Visit Quotum's free-access page and create or open an account.", link: { label: "Open Quotum Free", url: "https://app.quotum.org/free" } }, { title: "Check the daily allowance", description: "Confirm whether your account shows the reported 20M daily allowance through Dec 29 and the later 10M allowance through Jan 1." }, { title: "Use the DeepSeek API", description: "Select DeepSeek V4.1 Flash 1214 Uncensored and copy the API details shown in your account into a compatible client." }],
      conditions: ["The 20M and 10M daily allowances, date windows, model access, and API availability are community-reported and were not independently verified.", "The promotion does not specify the year for the Dec 29 and Jan 1 cutoffs; confirm the dates shown in the Quotum account.", "Check token expiry, API base URL, authentication, rate limits, exact route ID, and acceptable-use terms before relying on the offer."],
      sourceNote: "The Quotum free-access page, temporary daily token allowances, and DeepSeek V4.1 Flash 1214 Uncensored API claim were supplied by the community. Confirm current dates, balances, and terms in the Quotum account.",
-     sources: [{ label: "Quotum free access", url: "https://app.quotum.org/free" }],   },];
+     sources: [{ label: "Quotum free access", url: "https://app.quotum.org/free" }],
+   },  {
+     id: "megaseek",
+     provider: "MegaSeek",
+     title: "100M free tokens daily",
+     description: "MegaSeek reports 100 million free tokens per day for deepseek-v4.1-flash through an OpenAI-compatible API.",
+     category: "Developer APIs",
+     amount: "100M tokens daily",
+     rewardLabel: "Resets daily at 00:00 UTC",
+     requirement: "Free MegaSeek account",
+     refresh: "Daily reset at 00:00 UTC",
+     access: "OpenAI-compatible API",
+     tone: "green",
+     mark: "MS",
+     url: "https://megaseek.dev/",
+     apiBase: "https://api.megaseek.dev/v1",
+     verification: "community",
+     checkedAt: "2026-12-23",
+     benefits: ["The supplied promotion reports 100 million free tokens per day.", "The free allowance is reported for deepseek-v4.1-flash.", "The daily balance resets at 00:00 UTC.", "The API base URL is https://api.megaseek.dev/v1; existing API code can be pointed to this base URL."],
+     models: ["deepseek-v4.1-flash"],
+     modelFamilies: ["deepseek"],
+     modelNote: "The model ID and daily reset were supplied in the promotion. Confirm current availability, authentication, rate limits, and token accounting in MegaSeek.",
+     steps: [{ title: "Open MegaSeek", description: "Visit MegaSeek and create or open an account.", link: { label: "Open MegaSeek", url: "https://megaseek.dev/" } }, { title: "Set the API base URL", description: "Keep your existing client code and change its base URL to https://api.megaseek.dev/v1." }, { title: "Use the daily allowance", description: "Select deepseek-v4.1-flash and monitor the 100 million-token balance before the daily reset at 00:00 UTC." }],
+     conditions: ["The 100 million-token daily allowance, model access, reset time, and API availability are community-reported and were not independently verified.", "Check the current API key requirements, exact route ID, rate limits, token accounting, and acceptable-use terms in the MegaSeek account."],
+     sourceNote: "The MegaSeek site, API base URL, 100 million daily-token claim, deepseek-v4.1-flash route, and 00:00 UTC reset were supplied by the community. Confirm current limits and terms in MegaSeek.",
+     sources: [{ label: "MegaSeek", url: "https://megaseek.dev/" }, { label: "MegaSeek API base URL", url: "https://api.megaseek.dev/v1" }],   },];
 
 export const featuredOfferOrder = ["muse", "hollow", "omniai", "qronos", "dl-new", "oxrouter", "miarouter", "agentrouter", "wusrouter", "gwarden", "wajo", "tokenharbor"];
 
