@@ -1911,6 +1911,7 @@ const offerEntries: Offer[] = [
      sourceNote: "The Slexer referral link, 8 million free-token claim, and seven model names were supplied by the community. Confirm current balances, routes, and terms in the Slexer account.",
      sources: [{ label: "Slexer referral offer", url: "https://slexer.in/r/SLX7100" }],   },  {
      id: "hollow",
+     availability: "offline",
      provider: "Hollow",
      title: "$500 daily credit for four GPT routes",
      description: "Hollow reports $500 in daily credit for four GPT routes after Telegram verification, plus an extra $25 credit through the referral link.",
@@ -1923,7 +1924,7 @@ const offerEntries: Offer[] = [
      access: "Multi-model API gateway",
      tone: "violet",
      mark: "HO",
-     url: "https://hollow.kz.ci/sign-up?aff=HCN0",
+     url: "https://hollowapi.cv/sign-up?aff=HCN0",
      verification: "community",
      checkedAt: "2026-12-23",
      code: "HCN0",
@@ -1932,10 +1933,10 @@ const offerEntries: Offer[] = [
      models: ["gpt-6-luna", "gpt-6.1-sol", "gpt-6.2-sol", "gpt-6.3-astra"],
      modelFamilies: ["chatgpt"],
      modelNote: "The four model IDs and reward claims were supplied in the promotion. Confirm exact route names, pricing, daily reset, and credit eligibility in Hollow.",
-     steps: [{ title: "Join through the referral link", description: "Create a Hollow account through the affiliate link so the extra $25 credit can be applied.", link: { label: "Join Hollow", url: "https://hollow.kz.ci/sign-up?aff=HCN0" } }, { title: "Verify through Telegram", description: "Complete Hollow's Telegram verification flow. The promotion says the $500 daily credit is added automatically after verification." }, { title: "Check the daily balance", description: "Confirm the $25 joining credit, the daily $500 allowance, and the four listed GPT routes in the dashboard." }],
+     steps: [{ title: "Join through the referral link", description: "Create a Hollow account through the affiliate link so the extra $25 credit can be applied.", link: { label: "Join Hollow", url: "https://hollowapi.cv/sign-up?aff=HCN0" } }, { title: "Verify through Telegram", description: "Complete Hollow's Telegram verification flow. The promotion says the $500 daily credit is added automatically after verification." }, { title: "Check the daily balance", description: "Confirm the $25 joining credit, the daily $500 allowance, and the four listed GPT routes in the dashboard." }],
      conditions: ["The $500 daily credit, $25 joining bonus, Telegram verification flow, model access, and automatic crediting are community-reported and were not independently verified.", "Check whether the $500 is shared across the four routes, how long credits remain valid, and the current API endpoint, authentication, rate limits, and acceptable-use terms."],
      sourceNote: "The Hollow referral link, Telegram verification flow, $25 joining bonus, $500 daily credit, and four GPT model IDs were supplied by the community. Confirm current balances and terms in the Hollow account.",
-     sources: [{ label: "Hollow registration offer", url: "https://hollow.kz.ci/sign-up?aff=HCN0" }],
+     sources: [{ label: "Hollow registration offer", url: "https://hollowapi.cv/sign-up?aff=HCN0" }],
    },  {
      id: "quotum",
      provider: "Quotum",
@@ -1986,7 +1987,7 @@ const offerEntries: Offer[] = [
      sourceNote: "The MegaSeek site, API base URL, 100 million daily-token claim, deepseek-v4.1-flash route, and 00:00 UTC reset were supplied by the community. Confirm current limits and terms in MegaSeek.",
      sources: [{ label: "MegaSeek", url: "https://megaseek.dev/" }, { label: "MegaSeek API base URL", url: "https://api.megaseek.dev/v1" }],   },];
 
-export const featuredOfferOrder = ["muse", "hollow", "omniai", "qronos", "dl-new", "oxrouter", "miarouter", "agentrouter", "wusrouter", "gwarden", "wajo", "tokenharbor"];
+export const featuredOfferOrder = ["muse", "omniai", "qronos", "dl-new", "oxrouter", "miarouter", "hollow", "agentrouter", "wusrouter", "gwarden", "wajo", "tokenharbor"];
 
 const featuredRanks = new Map(featuredOfferOrder.map((id, index) => [id, index + 1] as const));
 export const offers: Offer[] = offerEntries.map((offer) => ({ ...offer, featured: featuredRanks.get(offer.id) })).sort(compareOffers);
