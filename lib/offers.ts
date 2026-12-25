@@ -268,7 +268,6 @@ const offerEntries: Offer[] = [
   },
   {
     id: "freegg",
-    availability: "offline",
     provider: "FreeGG",
     apiBase: "https://freegg.app/v1",
     title: "GPT-6.1 Sol credits + daily login",
@@ -284,7 +283,7 @@ const offerEntries: Offer[] = [
     mark: "FG",
     url: "https://freegg.app/sign-up?aff=pCLT",
     verification: "partial",
-    checkedAt,
+    checkedAt: "2026-12-26",
     benefits: [
       "$100 in free API credit on sign-up through the supplied referral link.",
       "$20 in additional daily credit, according to the latest community update.",
@@ -326,7 +325,7 @@ const offerEntries: Offer[] = [
     mark: "HN",
     url: "https://api.hcnsec.cn/sign-up?aff=TIO2",
     verification: "partial",
-    checkedAt,
+    checkedAt: "2026-12-26",
     benefits: [
       "The latest community update lists a ¥29,200 sign-up bonus.",
       "Daily sign-in is available when you have a WeChat account.",
@@ -356,44 +355,39 @@ const offerEntries: Offer[] = [
   {
     id: "vyceai",
     provider: "Vyce AI",
-    title: "Referral credit + daily login",
-    description: "Referral API credit for GLM 5.3 Flash, Nemotron, GPT-OSS, and Wave.",
+    title: "2M free tokens daily",
+    description: "Vyce AI reports 1M daily tokens plus another 1M extra limit for its API model routes, with both balances available through the daily allowance flow.",
     category: "Developer APIs",
     amount: "$50–$70 credit",
-    rewardLabel: "+ $10 daily, community-reported",
+    rewardLabel: "1M daily + 1M extra limit",
     requirement: "New account + referral",
-    refresh: "Reported daily login reward",
+    refresh: "Daily reset; remaining balance shown in dashboard",
     dailyLogin: true,
     access: "Multi-provider API proxy",
     tone: "violet",
     mark: "V",
-    url: "https://vyceai.com/signup?ref=VYCE_SU74QS",
+    url: "https://vyceai.com/signup?ref=pdh0en8g",
     verification: "partial",
-    checkedAt,
-    availability: "offline",
-    notice: {
-      title: "Unavailable",
-      description: "VyceAI is currently unavailable. The referral and daily-credit details below are retained for reference only.",
-    },
+    checkedAt: "2026-12-26",
     benefits: [
-      "The official sign-up form offers $40 as the standard starter balance and $50 with a referral code.",
-      "The referral form says the new user receives $50 and the referrer receives $10.",
-      "A further $10 daily login reward is included in the community submission, but is not confirmed on the public sign-up page.",
+      "The supplied account view reports 1,000,000 daily tokens available today.",
+      "A separate extra limit provides another 1,000,000 tokens after the daily allowance is used.",
+      "The two balances together report 2,000,000 tokens available for the day and reset on the provider's daily schedule.",
     ],
     models: ["GLM 5.3 Flash", "nemotron-3.5-super-vl", "gpt-oss-120b", "wave"],
     modelNote: "The latest community availability update lists these models. Check Vyce's dashboard for their exact route IDs and current prices.",
     steps: [
-      { title: "Open the referral sign-up page", description: "Keep referral code VYCE_SU74QS in the form to qualify for the displayed $50 starter balance." },
+      { title: "Open the referral sign-up page", description: "Use the supplied referral link when creating your Vyce AI account.", link: { label: "Join Vyce AI", url: "https://vyceai.com/signup?ref=pdh0en8g" } },
       { title: "Create your account", description: "Enter your name, email, and password. The provider may review new accounts or request additional verification." },
       { title: "Use the balance in the dashboard", description: "Confirm the credited amount, create an API key, and check whether the daily login reward is available to your account." },
     ],
     conditions: [
-      "Disposable email addresses are blocked. Multiple accounts and trial-balance abuse are prohibited by the sign-up form.",
-      "The public form does not publish a credit expiry date or confirm the reported daily reward.",
+      "The 1M daily allowance and separate 1M extra limit are community-reported and were not independently verified.",
+      "Requests use the daily tokens first, then the extra limit; confirm the reset time, model routes, API limits, and acceptable-use terms in the dashboard.",
     ],
-    sourceNote: "The $50 referral balance was confirmed on the official sign-up form. The daily amount and updated GLM, Nemotron, GPT-OSS, and Wave model list are community-provided.",
+    sourceNote: "The Vyce AI referral link, 1M daily allowance, separate 1M extra limit, reset behavior, and model list were supplied by the community. Confirm current balances and terms in the Vyce AI account.",
     sources: [
-      { label: "Vyce referral sign-up", url: "https://vyceai.com/signup?ref=VYCE_SU74QS" },
+      { label: "Vyce referral sign-up", url: "https://vyceai.com/signup?ref=pdh0en8g" },
       { label: "Vyce gateway", url: "https://vyceai.com/" },
     ],
   },
@@ -413,7 +407,7 @@ const offerEntries: Offer[] = [
     mark: "AR",
     url: "https://agentrouter.org/register?aff=xUOT",
     verification: "partial",
-    checkedAt,
+    checkedAt: "2026-12-26",
     benefits: [
       "The community offer reports $150 in starter credit through the referral link.",
       "The provider's public FAQ confirms $25 in daily check-in credit. It says to log out and log back in to activate the reward.",
@@ -470,7 +464,7 @@ const offerEntries: Offer[] = [
     mark: "WR",
     url: "https://wusrouter.com/",
     verification: "partial",
-    checkedAt,
+    checkedAt: "2026-12-26",
     apiBase: "https://wusrouter.com/v1",
     docsUrl: "https://wusrouter.com/docs",
     modelsUrl: "https://wusrouter.com/models",
@@ -526,7 +520,7 @@ const offerEntries: Offer[] = [
     mark: "S",
     url: "https://synterolink.com/",
     verification: "partial",
-    checkedAt,
+    checkedAt: "2026-12-26",
     modelsUrl: "https://synterolink.com/home#models",
     benefits: [
       "Synterolink sends redeemable credit codes to your registered email, according to the latest update.",
@@ -568,7 +562,7 @@ const offerEntries: Offer[] = [
     mark: "Q",
     url: "https://qronos.me/signup?aff=pns6",
     verification: "partial",
-    checkedAt,
+    checkedAt: "2026-12-26",
     docsUrl: "https://qronos.me/docs",
     modelsUrl: "https://qronos.me/models",
     benefits: [
@@ -611,7 +605,7 @@ const offerEntries: Offer[] = [
     mark: "TH",
     url: "https://tokenharbor.ai/login?invite=TH-32YJ-HC2K",
     verification: "confirmed",
-    checkedAt,
+    checkedAt: "2026-12-26",
     apiBase: "https://tokenharbor.ai/v1",
     docsUrl: "https://tokenharbor.ai/docs/getting-started/quickstart",
     benefits: [
@@ -689,7 +683,6 @@ const offerEntries: Offer[] = [
   },
   {
     id: "budsin",
-    availability: "offline",
     provider: "BudsAI",
     title: "Sign-up credits + daily check-in",
     description: "$5–$20 in free sign-up credit, plus $1–$5 daily from the Profile check-in page.",
@@ -704,7 +697,7 @@ const offerEntries: Offer[] = [
     mark: "B",
     url: "https://apichat.budsin.dev/sign-up?aff=P3o7",
     verification: "partial",
-    checkedAt,
+    checkedAt: "2026-12-26",
     apiBase: "https://apichat.budsin.dev/v1",
     docsUrl: "https://chat.budsin.dev/docs.html",
     modelsUrl: "https://apichat.budsin.dev/pricing",
@@ -760,7 +753,7 @@ const offerEntries: Offer[] = [
     mark: "1S",
     url: "https://100milionseek.top/?ref=qad0jsxy",
     verification: "community",
-    checkedAt,
+    checkedAt: "2026-12-26",
     benefits: [
       "The submission advertises 100 million DeepSeek V4.1 Flash tokens every day.",
       "It lists a 198K-token context window for the promoted model.",
@@ -789,7 +782,6 @@ const offerEntries: Offer[] = [
   },
   {
     id: "seekai",
-    availability: "offline",
     provider: "SeekAI",
     apiBase: "https://seekai.cc/v1",
     title: "Starter credit + daily check-in",
@@ -805,7 +797,7 @@ const offerEntries: Offer[] = [
     mark: "SK",
     url: "https://seekai.cc/sign-up?aff=WS3w",
     verification: "partial",
-    checkedAt,
+    checkedAt: "2026-12-26",
     modelsUrl: "https://seekai.cc/pricing",
     benefits: [
       "$200 in sign-up credit through the supplied referral link.",
@@ -845,7 +837,7 @@ const offerEntries: Offer[] = [
     mark: "m",
     url: "https://muse.ai/join",
     verification: "partial",
-    checkedAt,
+    checkedAt: "2026-12-26",
     code: "LH4AOE",
     codeLabel: "Redeem code",
     codes: [{ label: "Alternate redeem code", value: "XIINCE" }],
@@ -949,7 +941,7 @@ const offerEntries: Offer[] = [
     mark: "GW",
     url: "https://gwarden.su/cabinet?ref=ZSPLFME01U",
     verification: "partial",
-    checkedAt,
+    checkedAt: "2026-12-26",
     modelsUrl: "https://gwarden.su/",
     benefits: [
       "The submitted offer lists a $6 daily free API limit.",
@@ -990,7 +982,7 @@ const offerEntries: Offer[] = [
     mark: "W",
     url: "https://wajo.ai/join?code=GT7YYCVS&utm_source=referral&utm_medium=invite_link",
     verification: "confirmed",
-    checkedAt,
+    checkedAt: "2026-12-26",
     code: "GT7YYCVS",
     codeLabel: "Invite code",
     notice: {
@@ -1034,7 +1026,7 @@ const offerEntries: Offer[] = [
     mark: "DG",
     url: "https://console.deepgram.com/signup?jump=checkout&plan=pay-as-you-go",
     verification: "confirmed",
-    checkedAt,
+    checkedAt: "2026-12-26",
     benefits: [
       "The official pricing page gives every new Pay as you go account $200 in free credit, with no credit card required.",
       "The credit does not expire and applies across speech-to-text, text-to-speech, and voice agent usage.",
@@ -1080,7 +1072,7 @@ const offerEntries: Offer[] = [
     mark: "FB",
     url: "https://freebuff.com/?ref=ref-95e64755-5740-48b7-a380-85ff3d609db6&via=settings_earn_link",
     verification: "confirmed",
-    checkedAt,
+    checkedAt: "2026-12-26",
     benefits: [
       "The Free plan is $0 per month and does not require a payment card.",
       "It includes 30 usage hours refilled daily, with unlimited messages in each one-hour session.",
@@ -1125,7 +1117,7 @@ const offerEntries: Offer[] = [
     mark: "OR",
     url: "https://openrouter.ai/sign-up",
     verification: "confirmed",
-    checkedAt,
+    checkedAt: "2026-12-26",
     benefits: [
       "openrouter/free routes each request to an available free model at $0 for prompt and completion tokens.",
       "The Free plan includes 25+ free models from 4 free providers, with chat and API access.",
@@ -1185,7 +1177,7 @@ const offerEntries: Offer[] = [
     mark: "G",
     url: "https://aistudio.google.com/",
     verification: "partial",
-    checkedAt,
+    checkedAt: "2026-12-26",
     benefits: [
       "The free tier provides free input and output tokens on eligible models without a billing account or payment card.",
       "Eligible routes include Gemini 3.8 Flash, Gemini 3.6 Flash, Gemini 3.5 Flash-Lite, Gemini 3.1 Flash-Lite, and Gemma 4.",
@@ -1381,7 +1373,6 @@ const offerEntries: Offer[] = [
   },
   {
     id: "orbitrouter",
-    availability: "offline",
     provider: "OrbitRouter",
     title: "$15–$30 joining credit + daily check-in",
     description: "A multi-model router with $10 sign-up credit, $5 more through an invite link, and a $15 apology code announced after the operator admitted one listed model was not real. Serves 20 routes in OpenAI and Anthropic formats from $0.10 per 1M input tokens.",
@@ -1596,7 +1587,6 @@ const offerEntries: Offer[] = [
     sources: [{ label: "APIWorld Telegram bot", url: "https://t.me/apiworldbot?start=ref2112685625" }, { label: "APIWorld base URL", url: "https://api.xpiki.com/v1" }],
   },  {
     id: "freeapi",
-    availability: "offline",
     provider: "FreeAPI",
     apiBase: "https://freeapi.site/v1",
     title: "$1,000 signup credit + daily check-in rewards",
@@ -1987,7 +1977,7 @@ const offerEntries: Offer[] = [
      sourceNote: "The MegaSeek site, API base URL, 100 million daily-token claim, deepseek-v4.1-flash route, and 00:00 UTC reset were supplied by the community. Confirm current limits and terms in MegaSeek.",
      sources: [{ label: "MegaSeek", url: "https://megaseek.dev/" }, { label: "MegaSeek API base URL", url: "https://api.megaseek.dev/v1" }],   },];
 
-export const featuredOfferOrder = ["muse", "omniai", "qronos", "dl-new", "oxrouter", "miarouter", "hollow", "agentrouter", "wusrouter", "gwarden", "wajo", "tokenharbor"];
+export const featuredOfferOrder = ["muse", "omniai", "gemini", "qronos", "dl-new", "oxrouter", "miarouter", "hollow", "agentrouter", "wusrouter", "gwarden", "wajo", "tokenharbor"];
 
 const featuredRanks = new Map(featuredOfferOrder.map((id, index) => [id, index + 1] as const));
 export const offers: Offer[] = offerEntries.map((offer) => ({ ...offer, featured: featuredRanks.get(offer.id) })).sort(compareOffers);
