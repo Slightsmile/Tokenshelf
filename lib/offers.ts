@@ -1975,9 +1975,31 @@ const offerEntries: Offer[] = [
      steps: [{ title: "Open MegaSeek", description: "Visit MegaSeek and create or open an account.", link: { label: "Open MegaSeek", url: "https://megaseek.dev/" } }, { title: "Set the API base URL", description: "Keep your existing client code and change its base URL to https://api.megaseek.dev/v1." }, { title: "Use the daily allowance", description: "Select deepseek-v4.1-flash and monitor the 100 million-token balance before the daily reset at 00:00 UTC." }],
      conditions: ["The 100 million-token daily allowance, model access, reset time, and API availability are community-reported and were not independently verified.", "Check the current API key requirements, exact route ID, rate limits, token accounting, and acceptable-use terms in the MegaSeek account."],
      sourceNote: "The MegaSeek site, API base URL, 100 million daily-token claim, deepseek-v4.1-flash route, and 00:00 UTC reset were supplied by the community. Confirm current limits and terms in MegaSeek.",
-     sources: [{ label: "MegaSeek", url: "https://megaseek.dev/" }, { label: "MegaSeek API base URL", url: "https://api.megaseek.dev/v1" }],   },];
-
-export const featuredOfferOrder = ["muse", "omniai", "gemini", "qronos", "dl-new", "oxrouter", "miarouter", "hollow", "agentrouter", "wusrouter", "gwarden", "wajo", "tokenharbor"];
+     sources: [{ label: "MegaSeek", url: "https://megaseek.dev/" }, { label: "MegaSeek API base URL", url: "https://api.megaseek.dev/v1" }],   },  {
+     id: "devs-dev",
+     provider: "devs.dev",
+     title: "Three free subdomains per account",
+     description: "devs.dev reportedly lets one account collect three free subdomains for developer projects.",
+     category: "Developer APIs",
+     amount: "3 free subdomains",
+     rewardLabel: "Per account",
+     requirement: "One devs.dev account",
+     refresh: "Availability and renewal terms to confirm",
+     access: "Developer subdomain registration",
+     tone: "blue",
+     mark: "DD",
+     url: "https://devs.dev/",
+     verification: "community",
+     checkedAt: "2026-12-26",
+     benefits: ["The supplied promotion reports three free subdomains from one account.", "Use the subdomains for developer projects or hosted services, subject to devs.dev's current naming and usage rules."],
+     models: ["Developer subdomains"],
+     modelNote: "This is a domain offer rather than an AI model or API-token offer. Confirm available suffixes, DNS controls, ownership, renewal, and project limits on devs.dev.",
+     steps: [{ title: "Open devs.dev", description: "Visit devs.dev and create or open an account.", link: { label: "Open devs.dev", url: "https://devs.dev/" } }, { title: "Claim subdomains", description: "Use the account dashboard to choose and claim up to three available subdomains." }, { title: "Configure your projects", description: "Review DNS, HTTPS, ownership, renewal, and acceptable-use settings before connecting the subdomains to your projects." }],
+     conditions: ["The three-subdomain allowance is community-reported and was not independently verified.", "Confirm available names, supported suffixes, DNS and HTTPS features, renewal or expiry rules, transfer restrictions, and acceptable-use terms in the devs.dev account."],
+     sourceNote: "The devs.dev URL and three-free-subdomains-per-account claim were supplied by the community. Confirm current availability and domain terms on devs.dev.",
+     sources: [{ label: "devs.dev", url: "https://devs.dev/" }],
+   },];
+export const featuredOfferOrder = ["muse", "devs-dev", "omniai", "gemini", "qronos", "dl-new", "oxrouter", "miarouter", "hollow", "agentrouter", "wusrouter", "gwarden", "wajo", "tokenharbor"];
 
 const featuredRanks = new Map(featuredOfferOrder.map((id, index) => [id, index + 1] as const));
 export const offers: Offer[] = offerEntries.map((offer) => ({ ...offer, featured: featuredRanks.get(offer.id) })).sort(compareOffers);
