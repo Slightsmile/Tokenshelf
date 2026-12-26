@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Shell(C:\\Users\\Administrator\\.agents\\skills\\impeccable\\scripts\\impeccable.cmd:*)",
+      "Shell(python \"C:\\Users\\Administrator\\.agents\\skills\\ui-ux-pro-max\\scripts\\search.py\" \"free AI tools directory directory-site modern minimal\" --design-system -p \"TokenShelf\" --variance 4 --motion 5 --density 5)"
+    ],
+    "deny": [],
+    "defaultMode": "default"
+  }
+}
