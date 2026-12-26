@@ -268,6 +268,7 @@ const offerEntries: Offer[] = [
   },
   {
     id: "freegg",
+    availability: "offline",
     provider: "FreeGG",
     apiBase: "https://freegg.app/v1",
     title: "GPT-6.1 Sol credits + daily login",
@@ -683,6 +684,7 @@ const offerEntries: Offer[] = [
   },
   {
     id: "budsin",
+    availability: "offline",
     provider: "BudsAI",
     title: "Sign-up credits + daily check-in",
     description: "$5–$20 in free sign-up credit, plus $1–$5 daily from the Profile check-in page.",
@@ -782,6 +784,7 @@ const offerEntries: Offer[] = [
   },
   {
     id: "seekai",
+    availability: "offline",
     provider: "SeekAI",
     apiBase: "https://seekai.cc/v1",
     title: "Starter credit + daily check-in",
@@ -1373,6 +1376,7 @@ const offerEntries: Offer[] = [
   },
   {
     id: "orbitrouter",
+    availability: "offline",
     provider: "OrbitRouter",
     title: "$15–$30 joining credit + daily check-in",
     description: "A multi-model router with $10 sign-up credit, $5 more through an invite link, and a $15 apology code announced after the operator admitted one listed model was not real. Serves 20 routes in OpenAI and Anthropic formats from $0.10 per 1M input tokens.",
@@ -1587,6 +1591,7 @@ const offerEntries: Offer[] = [
     sources: [{ label: "APIWorld Telegram bot", url: "https://t.me/apiworldbot?start=ref2112685625" }, { label: "APIWorld base URL", url: "https://api.xpiki.com/v1" }],
   },  {
     id: "freeapi",
+    availability: "offline",
     provider: "FreeAPI",
     apiBase: "https://freeapi.site/v1",
     title: "$1,000 signup credit + daily check-in rewards",
@@ -1998,8 +2003,31 @@ const offerEntries: Offer[] = [
      conditions: ["The three-subdomain allowance is community-reported and was not independently verified.", "Confirm available names, supported suffixes, DNS and HTTPS features, renewal or expiry rules, transfer restrictions, and acceptable-use terms in the devs.dev account."],
      sourceNote: "The devs.dev URL and three-free-subdomains-per-account claim were supplied by the community. Confirm current availability and domain terms on devs.dev.",
      sources: [{ label: "devs.dev", url: "https://devs.dev/" }],
-   },];
-export const featuredOfferOrder = ["muse", "devs-dev", "omniai", "gemini", "qronos", "dl-new", "oxrouter", "miarouter", "hollow", "agentrouter", "wusrouter", "gwarden", "wajo", "tokenharbor"];
+   }, {    id: "ireze",
+    provider: "iReze",
+    title: "$10 signup credit for DeepSeek",
+    description: "iReze reports $10 in free credit immediately after joining, with DeepSeek V4.1 Flash 1214 currently reported as the only working model.",
+    category: "Developer APIs",
+    amount: "$10 free credit",
+    rewardLabel: "Added on signup",
+    requirement: "New iReze account",
+    refresh: "One-time signup credit",
+    access: "API gateway",
+    tone: "blue",
+    mark: "IR",
+    url: "https://ireze.site/?ref=9WVLMKnDT3iBb9jXNX2Vqvj1#home",
+    verification: "community",
+    checkedAt: "2026-12-26",
+    benefits: ["The supplied promotion reports $10 in free credit immediately after joining.", "DeepSeek V4.1 Flash 1214 is currently reported as the only working model."],
+    models: ["DeepSeek V4.1 Flash 1214"],
+    modelFamilies: ["deepseek"],
+    modelNote: "The model name and working-status claim were supplied in the promotion. Confirm the exact route ID, API endpoint, pricing, and current availability in iReze.",
+    steps: [{ title: "Join iReze", description: "Open the referral link and create an iReze account so the signup credit can be applied.", link: { label: "Open iReze", url: "https://ireze.site/?ref=9WVLMKnDT3iBb9jXNX2Vqvj1#home" } }, { title: "Check the credit", description: "Confirm that the reported $10 balance appears immediately after registration." }, { title: "Use the working model", description: "Select DeepSeek V4.1 Flash 1214 and verify the current API details before sending requests." }],
+    conditions: ["The $10 signup credit and model availability are community-reported and were not independently verified.", "The promotion does not specify credit expiry, API base URL, authentication, rate limits, or exact route ID; confirm these details in the iReze account."],
+    sourceNote: "The iReze referral link, $10 signup credit, and DeepSeek V4.1 Flash 1214 availability were supplied by the community. Confirm current balance and API terms in iReze.",
+    sources: [{ label: "iReze referral offer", url: "https://ireze.site/?ref=9WVLMKnDT3iBb9jXNX2Vqvj1#home" }],
+  },];
+export const featuredOfferOrder = ["muse", "devs-dev", "omniai", "gemini", "qronos", "dl-new", "ireze", "oxrouter", "miarouter", "hollow", "agentrouter", "wusrouter", "gwarden", "wajo", "tokenharbor"];
 
 const featuredRanks = new Map(featuredOfferOrder.map((id, index) => [id, index + 1] as const));
 export const offers: Offer[] = offerEntries.map((offer) => ({ ...offer, featured: featuredRanks.get(offer.id) })).sort(compareOffers);
@@ -2008,7 +2036,7 @@ export const featuredOffers = offers
   .filter((offer) => offer.featured !== undefined)
   .sort((a, b) => a.featured! - b.featured!);
 
-export const landingMoreOfferOrder = ["dl-new", "oxrouter", "miarouter", "croli", "gwarden"];
+export const landingMoreOfferOrder = ["dl-new", "ireze", "oxrouter", "miarouter", "croli", "gwarden"];
 
 export const landingMoreOffers = landingMoreOfferOrder
   .map((id) => offers.find((offer) => offer.id === id))
