@@ -359,7 +359,7 @@ const offerEntries: Offer[] = [
     title: "2M free tokens daily",
     description: "Vyce AI reports 1M daily tokens plus another 1M extra limit for its API model routes, with both balances available through the daily allowance flow.",
     category: "Developer APIs",
-    amount: "$50–$70 credit",
+    amount: "2M tokens daily",
     rewardLabel: "1M daily + 1M extra limit",
     requirement: "New account + referral",
     refresh: "Daily reset; remaining balance shown in dashboard",
