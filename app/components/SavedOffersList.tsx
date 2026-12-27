@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { compareOffers } from "../../lib/offer-order";
 import type { OfferSummary } from "../../lib/offer-summary";
 import Icon from "./Icon";
 import OfferRow from "./OfferRow";
@@ -11,7 +10,8 @@ import { Skeleton } from "./ui/skeleton";
 
 export default function SavedOffersList({ offers }: { offers: OfferSummary[] }) {
   const { savedIds, loaded, persistent } = useSavedOffers();
-  const savedOffers = savedIds.map((id) => offers.find((offer) => offer.id === id)).filter((offer) => offer !== undefined).sort(compareOffers);
+  const savedSet = new Set(savedIds);
+  const savedOffers = offers.filter((offer) => savedSet.has(offer.id));
 
   if (!loaded) {
     return (

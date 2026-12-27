@@ -2,7 +2,6 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { categories } from "../../lib/offer-categories";
-import { compareOffers } from "../../lib/offer-order";
 import type { OfferSummary } from "../../lib/offer-summary";
 import { getModelFamilies, modelFamilyInfo, modelFamilyOrder, type ModelFamily } from "../../lib/model-families";
 import { cn } from "../../lib/utils";
@@ -52,12 +51,14 @@ export default function OfferDirectory({ offers, initialQuery = "", initialCateg
 
   const filteredOffers = useMemo(() => {
     const normalized = query.toLowerCase().trim();
-    return offers.filter((offer) => (!category || offer.category === category) && (!model || getModelFamilies(offer).includes(model)) && `${offer.provider} ${offer.title} ${offer.description} ${offer.amount} ${offer.category} ${offer.models.join(" ")} ${getModelFamilies(offer).map((family) => modelFamilyInfo[family].name).join(" ")} ${offer.code ?? ""} ${offer.codes?.map((extra) => extra.value).join(" ") ?? ""}`.toLowerCase().includes(normalized)).sort((a, b) => {
-      if (sort === "updated") return b.checkedAt.localeCompare(a.checkedAt) || compareOffers(a, b);
-      if (sort === "name-asc") return a.provider.localeCompare(b.provider) || a.id.localeCompare(b.id);
-      if (sort === "name-desc") return b.provider.localeCompare(a.provider) || a.id.localeCompare(b.id);
-      return compareOffers(a, b);
-    });
+    const results = offers.filter((offer) => (!category || offer.category === category) && (!model || getModelFamilies(offer).includes(model)) && `${offer.provider} ${offer.title} ${offer.description} ${offer.amount} ${offer.category} ${offer.models.join(" ")} ${getModelFamilies(offer).map((family) => modelFamilyInfo[family].name).join(" ")} ${offer.code ?? ""} ${offer.codes?.map((extra) => extra.value).join(" ") ?? ""}`.toLowerCase().includes(normalized));
+    if (sort === "featured") return results;
+    if (sort === "updated") {
+      const order = new Map(offers.map((offer, index) => [offer.id, index]));
+      return results.sort((a, b) => b.checkedAt.localeCompare(a.checkedAt) || (order.get(a.id) ?? 0) - (order.get(b.id) ?? 0));
+    }
+    if (sort === "name-asc") return results.sort((a, b) => a.provider.localeCompare(b.provider) || a.id.localeCompare(b.id));
+    return results.sort((a, b) => b.provider.localeCompare(a.provider) || a.id.localeCompare(b.id));
   }, [offers, query, category, sort, model]);
 
   function reset() { setQuery(""); setCategory(""); setModel(""); }
